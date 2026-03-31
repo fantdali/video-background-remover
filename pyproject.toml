@@ -1,0 +1,18 @@
+[project]
+name = "video-background-remover"
+version = "0.1.0"
+description = "Simple realtime video background remover"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mediapipe>=0.10.33",
+    "numpy>=2.4.4",
+    "opencv-python-headless>=4.13.0.92",
+    "typer>=0.15",
+]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
