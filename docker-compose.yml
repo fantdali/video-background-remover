@@ -1,24 +1,13 @@
 services:
-  # GUI mode
-  background-remover:
-    platform: linux/amd64
-    build: .
-    environment:
-      - DISPLAY=${DISPLAY}
-    volumes:
-      - /tmp/.X11-unix:/tmp/.X11-unix:ro
-      - ./videos:/app/videos:ro
-    command: ["--mode", "blur"]
-
-  # Headless benchmark, no display
   benchmark:
     platform: linux/amd64
     build: .
+    devices:
+      - /dev/video0:/dev/video0
     volumes:
-      - ./videos:/app/videos:ro
+      - ./video:/app/video:ro
     command: ["--mode", "blur", "--no-display"]
 
-  # Live webcam, linux only
   webcam:
     platform: linux/amd64
     build: .
@@ -28,4 +17,5 @@ services:
       - DISPLAY=${DISPLAY}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ./video:/app/video:ro
     command: ["--input", "0", "--mode", "blur"]
