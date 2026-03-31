@@ -43,15 +43,15 @@ uv run main.py --input ./video/original.mp4 --output ./video/processed.mp4
 ffmpeg -i ./video/processed.mp4 -i ./video/original.mp4 -c:v copy -c:a aac -map 0:v:0 -map 1:a:0 ./video/result.mp4
 ```
 
-### Docker (only on Linux)
+### Docker (Linux only)
 
 ```bash
 # Build image
 docker compose build
 
-# Run with GUI (Linux with X11)
+# Run with GUI (Linux with X11, uses /dev/video0 for webcam)
 xhost +local:docker
-docker compose run background-remover
+docker compose run webcam
 
 # Headless benchmark
 docker compose up benchmark
