@@ -72,5 +72,5 @@ docker compose up benchmark
 
 ## Demo
 
-- [Original](./video/original_original.mp4)
-- [Processed](./video/original_result.mp4)
+- [Original](./video/goat_original.mp4)
+- [Processed](./video/goat_result.mp4)
